@@ -133,7 +133,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
         role="dialog"
         aria-modal="true"
         aria-label="Exportar e historial"
-        className="relative z-10 w-full max-w-lg max-h-[90dvh] flex flex-col rounded-t-3xl sm:rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white/95 dark:bg-[#0D1019]/95 backdrop-blur-xl shadow-2xl overflow-hidden"
+        className="relative z-10 w-full max-w-lg max-h-[90dvh] flex flex-col rounded-t-3xl sm:rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white/95 dark:bg-[#070A10]/96 backdrop-blur-xl shadow-2xl overflow-hidden"
       >
         <div className="w-10 h-1 rounded-full bg-slate-300 dark:bg-white/20 mx-auto mt-2.5 sm:hidden shrink-0" aria-hidden="true" />
         <header className="px-5 sm:px-6 py-4 flex items-center justify-between border-b border-slate-200/80 dark:border-white/[0.07] shrink-0">

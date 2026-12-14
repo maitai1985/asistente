@@ -5,6 +5,7 @@ export type AccentColor = 'indigo' | 'emerald' | 'amber' | 'plum' | 'slate';
 export type ChatLayoutStyle = 'bubbles' | 'editorial';
 export type FontScale = 'compact' | 'normal' | 'comfortable';
 export type AvatarStyle = 'sculpture' | 'orbital' | 'prism' | 'monogram' | 'wave';
+export type BackdropScene = 'mountains' | 'horizon' | 'coast' | 'desert' | 'kyoto' | 'none';
 
 export interface Message {
   id: string;
@@ -68,6 +69,7 @@ export interface VoiceSettings {
 export interface AppSettings {
   assistantName: string;
   avatarStyle: AvatarStyle;
+  backdropScene: BackdropScene;
   themeMode: ThemeMode;
   autoNightSchedule: boolean;
   accentColor: AccentColor;

@@ -25,7 +25,7 @@
       (function () {
         try {
           var raw = localStorage.getItem('nexo_settings_v1');
-          var theme = 'auto';
+          var theme = 'dark';
           var autoNight = false;
           var accent = 'indigo';
           if (raw) {
@@ -46,7 +46,7 @@
       })();
     </script>
   </head>
-  <body class="bg-[#F4F6FA] text-slate-900 dark:bg-[#080A0F] dark:text-slate-100 antialiased selection:bg-[var(--accent-soft)]">
+  <body class="bg-[#F4F6FA] text-slate-900 dark:bg-[#04060A] dark:text-slate-100 antialiased selection:bg-[var(--accent-soft)]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

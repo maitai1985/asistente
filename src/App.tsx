@@ -4,13 +4,16 @@ import {
   ArrowDown,
   ArrowUp,
   ArrowUpRight,
+  Camera,
   Check,
+  Compass,
   Copy,
   Cpu,
   Download,
   Edit3,
   Eraser,
   FileText,
+  Map as MapIcon,
   Mic,
   MicOff,
   Moon,
@@ -20,17 +23,16 @@ import {
   Play,
   RefreshCw,
   Settings,
-  Sparkles,
   Square,
   Sun,
   SunMoon,
-  Terminal,
   Volume2,
   VolumeX,
   X,
 } from 'lucide-react';
 import {
   AppSettings,
+  BackdropScene,
   Conversation,
   Message,
   ProviderId,
@@ -720,49 +722,80 @@ export default function App() {
   const activeProviderLabel = getProviderLabel(settings.activeProvider);
   const activeModelLabel = getActiveModelName(settings);
 
-  const HERO_BANNER_IMG = '/src/assets/images/hero_colorful_glass_1796834410396.jpg';
+  const HERO_BANNER_IMG = '/src/assets/images/hero_travel_horizon_1797270237675.jpg';
+
+  const BACKDROP_SCENE_MAP: Record<
+    Exclude<BackdropScene, 'none'>,
+    { src: string; alt: string }
+  > = {
+    mountains: {
+      src: '/src/assets/images/bg_travel_mountains_1797270237315.jpg',
+      alt: 'Paisaje de montañas alpinas y lago crepuscular',
+    },
+    horizon: {
+      src: '/src/assets/images/hero_travel_horizon_1797270237675.jpg',
+      alt: 'Acantilados costeros al atardecer',
+    },
+    coast: {
+      src: '/src/assets/images/card_travel_coast_1797270239051.jpg',
+      alt: 'Costa nórdica con acantilados de basalto y faro',
+    },
+    desert: {
+      src: '/src/assets/images/card_travel_desert_1797270238500.jpg',
+      alt: 'Dunas del desierto bajo el crepúsculo',
+    },
+    kyoto: {
+      src: '/src/assets/images/card_travel_kyoto_1797270238858.jpg',
+      alt: 'Valle nocturno con faroles en Kioto',
+    },
+  };
+
+  const activeBackdrop =
+    settings.backdropScene && settings.backdropScene !== 'none'
+      ? BACKDROP_SCENE_MAP[settings.backdropScene] ?? BACKDROP_SCENE_MAP.mountains
+      : null;
 
   const starterPrompts = [
     {
-      title: 'Conectar Ollama o Hermes',
-      image: '/src/assets/images/card_local_models_1796834413031.jpg',
-      accentClass: 'text-blue-600 dark:text-sky-400',
-      fallbackBg: 'from-blue-500/20 to-cyan-400/20',
+      title: 'Itinerario por los Alpes',
+      image: '/src/assets/images/card_travel_alps_1797270238031.jpg',
+      accentClass: 'text-sky-600 dark:text-sky-400',
+      fallbackBg: 'from-sky-500/20 to-indigo-500/20',
+      icon: <Compass className="w-4 h-4" />,
+      prompt:
+        'Diseña una ruta de 5 días por los Dolomitas y Alpes con miradores al amanecer, alojamientos tranquilos y lista de equipaje.',
+    },
+    {
+      title: 'Cultura e idiomas en Kioto',
+      image: '/src/assets/images/card_travel_kyoto_1797270238858.jpg',
+      accentClass: 'text-amber-600 dark:text-amber-400',
+      fallbackBg: 'from-amber-500/20 to-orange-500/20',
+      icon: <MapIcon className="w-4 h-4" />,
+      prompt:
+        'Prepara una guía cultural para viajar a Kioto: etiqueta local, paseos nocturnos recomendados y 10 frases útiles en japonés.',
+    },
+    {
+      title: 'Crónica y fotografía de viaje',
+      image: '/src/assets/images/card_travel_desert_1797270238500.jpg',
+      accentClass: 'text-rose-600 dark:text-rose-400',
+      fallbackBg: 'from-orange-500/20 to-rose-500/20',
+      icon: <Camera className="w-4 h-4" />,
+      prompt:
+        'Dame ajustes clave de cámara para fotografiar paisajes crepusculares y una estructura evocadora para mi diario de viaje.',
+    },
+    {
+      title: 'Ollama o Hermes sin conexión',
+      image: '/src/assets/images/card_travel_coast_1797270239051.jpg',
+      accentClass: 'text-emerald-600 dark:text-emerald-400',
+      fallbackBg: 'from-emerald-500/20 to-cyan-500/20',
       icon: <Cpu className="w-4 h-4" />,
       prompt:
-        'Explícame paso a paso cómo configurar OLLAMA_ORIGINS para conectar mi Ollama local o Hermes con una interfaz web.',
-    },
-    {
-      title: 'Revisión de arquitectura',
-      image: '/src/assets/images/card_code_studio_1796834411292.jpg',
-      accentClass: 'text-emerald-600 dark:text-emerald-400',
-      fallbackBg: 'from-emerald-500/20 to-teal-400/20',
-      icon: <Terminal className="w-4 h-4" />,
-      prompt:
-        'Necesito diseñar una API REST robusta en TypeScript. Dame las mejores prácticas clave de validación, errores y streaming.',
-    },
-    {
-      title: 'Síntesis y redacción',
-      image: '/src/assets/images/card_creative_flow_1796834414465.jpg',
-      accentClass: 'text-amber-600 dark:text-amber-400',
-      fallbackBg: 'from-amber-500/20 to-indigo-400/20',
-      icon: <Sparkles className="w-4 h-4" />,
-      prompt:
-        'Redacta una nota ejecutiva clara y concisa presentando los beneficios de ejecutar modelos de IA locales frente a APIs externas.',
-    },
-    {
-      title: 'Comandos de voz',
-      image: '/src/assets/images/card_voice_waves_1796834410655.jpg',
-      accentClass: 'text-rose-600 dark:text-rose-400',
-      fallbackBg: 'from-orange-500/20 to-pink-500/20',
-      icon: <Mic className="w-4 h-4" />,
-      prompt:
-        'Dame 5 ideas prácticas para aprovechar un asistente virtual con dictado por voz y lectura en voz alta en tiempo real.',
+        'Explícame paso a paso cómo configurar OLLAMA_ORIGINS o Hermes para usar este asistente durante vuelos y viajes sin internet.',
     },
   ];
 
   return (
-    <div className="h-dvh w-full overflow-hidden flex bg-[#F4F6FA] dark:bg-[#080A0F] text-slate-900 dark:text-slate-100">
+    <div className="h-dvh w-full overflow-hidden flex bg-[#F4F6FA] dark:bg-[#04060A] text-slate-900 dark:text-slate-100">
       <Sidebar
         isOpen={sidebarOpen}
         onCloseMobile={() => setSidebarOpen(false)}
@@ -782,15 +815,30 @@ export default function App() {
         onOpenExport={() => setExportOpen(true)}
       />
 
-      <div className="flex-1 min-w-0 flex flex-col h-full modern-canvas">
+      <div className="relative flex-1 min-w-0 flex flex-col h-full modern-canvas overflow-hidden">
+        {activeBackdrop && (
+          <div
+            className="pointer-events-none select-none absolute inset-0 z-0 overflow-hidden"
+            aria-hidden="true"
+          >
+            <img
+              src={activeBackdrop.src}
+              alt={activeBackdrop.alt}
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover opacity-55 dark:opacity-50 scale-[1.02]"
+            />
+            <div className="absolute inset-0 bg-[#F4F6FA]/82 dark:bg-gradient-to-b dark:from-[#04060A]/76 dark:via-[#04060A]/72 dark:to-[#04060A]/90" />
+          </div>
+        )}
+
         {/* Subtle top color prism hairline */}
         <div
-          className="h-[2px] w-full shrink-0 bg-gradient-to-r from-blue-500 via-teal-400 to-rose-400 opacity-85"
+          className="relative z-10 h-[2px] w-full shrink-0 bg-gradient-to-r from-sky-500 via-teal-400 to-amber-400 opacity-85"
           aria-hidden="true"
         />
 
         {/* Top Bar */}
-        <header className="h-14 px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 border-b border-slate-200/80 dark:border-white/[0.07] bg-white/75 dark:bg-[#080A0F]/75 backdrop-blur-xl shrink-0">
+        <header className="relative z-10 h-14 px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 border-b border-slate-200/80 dark:border-white/[0.08] bg-white/75 dark:bg-[#05070C]/80 backdrop-blur-xl shrink-0">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               type="button"
@@ -930,7 +978,7 @@ export default function App() {
 
         {/* Active TTS playback bar */}
         {ttsState !== 'idle' && (
-          <div className="px-3 sm:px-6 py-2 border-b border-slate-200/80 dark:border-white/[0.07] bg-white/70 dark:bg-[#0D1019]/85 backdrop-blur-md flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="relative z-10 px-3 sm:px-6 py-2 border-b border-slate-200/80 dark:border-white/[0.08] bg-white/75 dark:bg-[#070A10]/88 backdrop-blur-md flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
               <Volume2 className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent)' }} />
               <span>
@@ -975,7 +1023,7 @@ export default function App() {
         <main
           ref={mainScrollRef}
           onScroll={handleViewportScroll}
-          className="relative flex-1 overflow-y-auto px-3 sm:px-6 py-4 sm:py-6"
+          className="relative z-10 flex-1 overflow-y-auto px-3 sm:px-6 py-4 sm:py-6"
         >
           {!activeConversation || activeConversation.messages.length === 0 ? (
             <motion.div
@@ -985,15 +1033,15 @@ export default function App() {
               className="max-w-4xl mx-auto min-h-full flex flex-col justify-center py-2 sm:py-4 space-y-4 sm:space-y-5"
             >
               {/* Visual Hero Showcase Banner */}
-              <div className="relative min-h-[168px] sm:h-56 w-full rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200/80 dark:border-white/10 bg-gradient-to-br from-blue-600/20 via-teal-500/15 to-rose-500/20 shadow-sm flex flex-col justify-end">
+              <div className="relative min-h-[168px] sm:h-56 w-full rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200/80 dark:border-white/10 bg-gradient-to-br from-slate-900 via-sky-950/60 to-amber-950/40 shadow-sm flex flex-col justify-end">
                 <img
                   src={HERO_BANNER_IMG}
-                  alt="Visual abstracto de cristal colorido"
+                  alt="Horizonte costero al atardecer sobre acantilados"
                   referrerPolicy="no-referrer"
                   className="absolute inset-0 w-full h-full object-cover"
                 />
                 <div
-                  className="absolute inset-0 bg-gradient-to-t from-slate-950/88 via-slate-950/45 to-slate-950/15"
+                  className="absolute inset-0 bg-gradient-to-t from-[#04060A]/92 via-[#04060A]/48 to-[#04060A]/15"
                   aria-hidden="true"
                 />
                 <div className="relative z-10 p-4 sm:p-8">
@@ -1033,7 +1081,7 @@ export default function App() {
                     key={item.title}
                     type="button"
                     onClick={() => sendPrompt(item.prompt)}
-                    className="group flex flex-row sm:flex-col overflow-hidden rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#10141F]/90 backdrop-blur-md hover:-translate-y-0.5 hover:shadow-lg transition-all text-left cursor-pointer"
+                    className="group flex flex-row sm:flex-col overflow-hidden rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#0A0E16]/90 backdrop-blur-md hover:-translate-y-0.5 hover:shadow-lg transition-all text-left cursor-pointer"
                   >
                     <div className={`relative w-24 sm:w-full min-h-[88px] sm:h-28 shrink-0 overflow-hidden bg-gradient-to-br ${item.fallbackBg}`}>
                       <img
@@ -1300,7 +1348,7 @@ export default function App() {
                               ? 'rounded-br-md shadow-sm'
                               : msg.error
                               ? 'border border-red-300 dark:border-red-900 bg-red-50/85 dark:bg-red-950/35 text-red-900 dark:text-red-200'
-                              : 'border border-slate-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#10141F]/90 backdrop-blur-md text-slate-900 dark:text-slate-100 shadow-xs rounded-bl-md'
+                              : 'border border-slate-200/80 dark:border-white/[0.08] bg-white/92 dark:bg-[#070A10]/88 backdrop-blur-md text-slate-900 dark:text-slate-100 shadow-xs rounded-bl-md'
                           }`}
                           style={
                             isUser
@@ -1416,13 +1464,13 @@ export default function App() {
         </main>
 
         {/* Prompt Composer Dock */}
-        <footer className="relative px-3 sm:px-6 pt-2 pb-[max(0.85rem,env(safe-area-inset-bottom))] shrink-0">
+        <footer className="relative z-10 px-3 sm:px-6 pt-2 pb-[max(0.85rem,env(safe-area-inset-bottom))] shrink-0">
           {showScrollDown && (
             <div className="absolute -top-11 left-1/2 -translate-x-1/2 z-20">
               <button
                 type="button"
                 onClick={scrollToBottom}
-                className="min-h-[34px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium border border-slate-200 dark:border-white/15 bg-white/95 dark:bg-[#141824]/95 text-slate-700 dark:text-slate-200 shadow-md backdrop-blur-md hover:bg-white dark:hover:bg-[#1A2030] transition-colors cursor-pointer"
+                className="min-h-[34px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium border border-slate-200 dark:border-white/15 bg-white/95 dark:bg-[#090C14]/95 text-slate-700 dark:text-slate-200 shadow-md backdrop-blur-md hover:bg-white dark:hover:bg-[#101624] transition-colors cursor-pointer"
                 aria-label="Ir al último mensaje"
               >
                 <ArrowDown className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} />
@@ -1433,7 +1481,7 @@ export default function App() {
 
           <div className="max-w-3xl mx-auto space-y-2">
             {(isListening || voiceBanner) && (
-              <div className="px-3.5 sm:px-4 py-2 rounded-2xl border border-slate-200/90 dark:border-white/[0.08] bg-white/85 dark:bg-[#10141F]/90 backdrop-blur-xl text-xs flex items-center justify-between gap-3 shadow-sm">
+              <div className="px-3.5 sm:px-4 py-2 rounded-2xl border border-slate-200/90 dark:border-white/[0.08] bg-white/85 dark:bg-[#070A10]/90 backdrop-blur-xl text-xs flex items-center justify-between gap-3 shadow-sm">
                 <div className="flex items-center gap-2 min-w-0">
                   <Mic className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent)' }} />
                   <span className="truncate text-slate-700 dark:text-slate-300">
@@ -1454,7 +1502,7 @@ export default function App() {
               </div>
             )}
 
-            <div className="rounded-2xl sm:rounded-3xl border border-slate-200/95 dark:border-white/[0.1] bg-white/90 dark:bg-[#10141F]/90 backdrop-blur-xl shadow-[0_12px_40px_rgba(15,23,42,0.08)] dark:shadow-[0_14px_45px_rgba(0,0,0,0.5)] focus-within:border-[var(--accent)]/50 transition-all">
+            <div className="rounded-2xl sm:rounded-3xl border border-slate-200/95 dark:border-white/[0.1] bg-white/92 dark:bg-[#070A10]/88 backdrop-blur-xl shadow-[0_12px_40px_rgba(15,23,42,0.08)] dark:shadow-[0_16px_48px_rgba(0,0,0,0.65)] focus-within:border-[var(--accent)]/50 transition-all">
               {attachments.length > 0 && (
                 <div className="px-3.5 sm:px-5 pt-3 flex flex-wrap gap-1.5">
                   {attachments.map((att) => (

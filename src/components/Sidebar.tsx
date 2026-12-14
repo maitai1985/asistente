@@ -106,7 +106,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       )}
 
       <aside
-        className={`fixed lg:static inset-y-0 left-0 z-40 h-dvh lg:h-full w-[86vw] max-w-[300px] lg:w-[276px] shrink-0 flex flex-col border-r border-slate-200/80 dark:border-white/[0.07] bg-[#ECEFF6]/95 lg:bg-[#ECEFF6]/85 dark:bg-[#0C0F18]/95 lg:dark:bg-[#0C0F18]/90 backdrop-blur-xl transition-transform duration-200 ease-out ${
+        className={`fixed lg:static inset-y-0 left-0 z-40 h-dvh lg:h-full w-[86vw] max-w-[300px] lg:w-[276px] shrink-0 flex flex-col border-r border-slate-200/80 dark:border-white/[0.07] bg-[#ECEFF6]/95 lg:bg-[#ECEFF6]/85 dark:bg-[#05070B]/95 lg:dark:bg-[#05070B]/92 backdrop-blur-xl transition-transform duration-200 ease-out ${
           isOpen ? 'translate-x-0' : '-translate-x-full lg:hidden'
         }`}
       >

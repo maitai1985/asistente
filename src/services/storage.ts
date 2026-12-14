@@ -40,7 +40,8 @@ export const SYSTEM_PROMPT_PRESETS: SystemPromptPreset[] = [
 export const DEFAULT_SETTINGS: AppSettings = {
   assistantName: 'Nexo',
   avatarStyle: 'sculpture',
-  themeMode: 'auto',
+  backdropScene: 'mountains',
+  themeMode: 'dark',
   autoNightSchedule: false,
   accentColor: 'indigo',
   layoutStyle: 'bubbles',

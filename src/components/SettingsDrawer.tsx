@@ -22,6 +22,7 @@ import {
   AccentColor,
   AppSettings,
   AvatarStyle,
+  BackdropScene,
   ChatLayoutStyle,
   ConnectionTestResult,
   FontScale,
@@ -161,6 +162,49 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
     { id: 'monogram', label: 'Inicial' },
   ];
 
+  const backdropOptions: {
+    id: BackdropScene;
+    label: string;
+    image?: string;
+    fallbackClass: string;
+  }[] = [
+    {
+      id: 'mountains',
+      label: 'Montañas',
+      image: '/src/assets/images/bg_travel_mountains_1797270237315.jpg',
+      fallbackClass: 'from-slate-900 via-sky-950 to-slate-950',
+    },
+    {
+      id: 'horizon',
+      label: 'Acantilados',
+      image: '/src/assets/images/hero_travel_horizon_1797270237675.jpg',
+      fallbackClass: 'from-slate-900 via-amber-950 to-slate-950',
+    },
+    {
+      id: 'coast',
+      label: 'Costa nórdica',
+      image: '/src/assets/images/card_travel_coast_1797270239051.jpg',
+      fallbackClass: 'from-slate-900 via-teal-950 to-slate-950',
+    },
+    {
+      id: 'desert',
+      label: 'Desierto',
+      image: '/src/assets/images/card_travel_desert_1797270238500.jpg',
+      fallbackClass: 'from-stone-900 via-orange-950 to-slate-950',
+    },
+    {
+      id: 'kyoto',
+      label: 'Kioto',
+      image: '/src/assets/images/card_travel_kyoto_1797270238858.jpg',
+      fallbackClass: 'from-slate-950 via-amber-900/50 to-slate-950',
+    },
+    {
+      id: 'none',
+      label: 'Oscuro puro',
+      fallbackClass: 'from-[#04060A] via-[#070A10] to-[#04060A]',
+    },
+  ];
+
   const applyExternalPreset = (preset: 'openai' | 'openrouter' | 'groq' | 'lmstudio') => {
     onUpdateSettings((prev) => {
       const next = { ...prev.providers.external };
@@ -199,7 +243,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
         role="dialog"
         aria-modal="true"
         aria-label="Configuración del asistente"
-        className="relative z-10 w-full max-w-xl h-dvh flex flex-col bg-white/95 dark:bg-[#0D1019]/95 backdrop-blur-xl sm:border-l border-slate-200 dark:border-white/[0.08] shadow-2xl"
+        className="relative z-10 w-full max-w-xl h-dvh flex flex-col bg-white/95 dark:bg-[#070A10]/96 backdrop-blur-xl sm:border-l border-slate-200 dark:border-white/[0.08] shadow-2xl"
       >
         <header className="px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-3 border-b border-slate-200/80 dark:border-white/[0.07]">
           <div className="min-w-0">
@@ -1043,6 +1087,52 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                     </span>
                   </label>
                 )}
+              </div>
+
+              <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800 space-y-3">
+                <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300">
+                  Paisaje de fondo
+                </label>
+                <div className="grid grid-cols-3 gap-2">
+                  {backdropOptions.map((scene) => {
+                    const active = (settings.backdropScene || 'mountains') === scene.id;
+                    return (
+                      <button
+                        key={scene.id}
+                        type="button"
+                        onClick={() =>
+                          onUpdateSettings((prev) => ({
+                            ...prev,
+                            backdropScene: scene.id,
+                          }))
+                        }
+                        className={`group relative overflow-hidden rounded-xl border text-left transition-all cursor-pointer ${
+                          active
+                            ? 'ring-2 ring-[var(--accent)] border-transparent'
+                            : 'border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600'
+                        }`}
+                      >
+                        <div className={`relative h-14 w-full bg-gradient-to-br ${scene.fallbackClass}`}>
+                          {scene.image && (
+                            <img
+                              src={scene.image}
+                              alt={scene.label}
+                              referrerPolicy="no-referrer"
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            />
+                          )}
+                          <div
+                            className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"
+                            aria-hidden="true"
+                          />
+                          <span className="absolute bottom-1.5 left-2 right-2 text-[11px] font-medium text-white truncate">
+                            {scene.label}
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
               <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800 space-y-3">
